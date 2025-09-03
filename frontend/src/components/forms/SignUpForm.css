@@ -69,3 +69,16 @@
   color: #198754;
   margin-top: 1rem;
 }
+
+/* Add these styles to the end of SignUpForm.css */
+
+.divider {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #6c757d;
+}
+
+.google-login-container {
+  display: flex;
+  justify-content: center;
+}

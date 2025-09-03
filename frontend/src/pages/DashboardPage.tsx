@@ -2,6 +2,7 @@
 
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import NotesManager from '../components/notes/NotesManager'; // Import NotesManager
 import './DashboardPage.css';
 
 const DashboardPage = () => {
@@ -26,7 +27,9 @@ const DashboardPage = () => {
           <h3>Welcome, {user?.name}!</h3>
           <p>Email: {user?.email}</p>
         </div>
-        {/* Note creation and list will go here later */}
+        
+        <NotesManager /> {/* Add the notes manager component here */}
+
       </main>
     </div>
   );

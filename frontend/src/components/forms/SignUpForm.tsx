@@ -1,9 +1,10 @@
 // src/components/forms/SignUpForm.tsx
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import for navigation
-import { useAuth } from '../../context/AuthContext'; // Import our custom hook
-import { getOtp, verifyOtp } from '../../services/UserService'
+import { useNavigate } from 'react-router-dom';
+import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
+import { useAuth } from '../../context/AuthContext';
+import { getOtp, verifyOtp, googleSignIn } from '../../services/userService';
 import './SignUpForm.css';
 
 const SignUpForm = () => {
@@ -14,8 +15,8 @@ const SignUpForm = () => {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [error, setError] = useState('');
   
-  const { login } = useAuth(); // Get the login function from context
-  const navigate = useNavigate(); // Hook for programmatic navigation
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleGetOtp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,16 +34,33 @@ const SignUpForm = () => {
     setError('');
     try {
       const response = await verifyOtp(email, otp);
-      // Use the login function from context to save user data and token
       login(response.data.user, response.data.token);
-      // Redirect to the dashboard page after successful login
       navigate('/'); 
     } catch (err: any) {
       setError(err.response?.data?.message || 'Sign up failed.');
     }
   };
 
-  // ... the JSX part of the component remains the same
+  const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
+    setError('');
+    try {
+      const idToken = credentialResponse.credential;
+      if (idToken) {
+        const response = await googleSignIn(idToken);
+        login(response.data.user, response.data.token);
+        navigate('/');
+      } else {
+        throw new Error("Google login failed: No ID token received.");
+      }
+    } catch (err: any) {
+      setError(err.response?.data?.message || 'Google Sign-In failed.');
+    }
+  };
+
+  const handleGoogleError = () => {
+    setError('Google Login Failed. Please try again.');
+  };
+
   return (
     <div className="signup-form">
       <div className="form-header">
@@ -73,10 +91,15 @@ const SignUpForm = () => {
           </div>
         )}
         {error && <p className="error-message">{error}</p>}
-        <button type="submit" className="submit-btn">
-          {isOtpSent ? 'Sign up' : 'Get OTP'}
-        </button>
+        <button type="submit" className="submit-btn">{isOtpSent ? 'Sign up' : 'Get OTP'}</button>
       </form>
+      
+      <div className="divider">OR</div>
+      
+      <div className="google-login-container">
+        <GoogleLogin onSuccess={handleGoogleSuccess} onError={handleGoogleError} />
+      </div>
+      
       <div className="form-footer">
         <p>Already have an account? <a href="/signin">Sign in</a></p>
       </div>
