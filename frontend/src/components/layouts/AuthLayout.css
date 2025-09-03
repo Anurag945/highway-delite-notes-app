@@ -1,0 +1,38 @@
+/* src/components/layouts/AuthLayout.css */
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.auth-left-column {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background-color: #ffffff;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-right-column {
+  flex: 1;
+  display: none; /* Hidden on mobile by default */
+}
+
+.auth-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Media query for desktop screens */
+@media (min-width: 768px) {
+  .auth-right-column {
+    display: block; /* Visible on screens wider than 768px */
+  }
+}
