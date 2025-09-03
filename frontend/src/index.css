@@ -1,0 +1,20 @@
+/* Add these styles to the top of AuthLayout.css */
+
+.auth-header {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.auth-logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+}

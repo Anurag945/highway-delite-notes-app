@@ -1,8 +1,29 @@
 /* src/components/layouts/AuthLayout.css */
+
+.auth-header {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.auth-logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
 .auth-container {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
   width: 100%;
+  overflow: hidden;
 }
 
 .auth-left-column {
@@ -10,8 +31,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 2rem;
+  /* Updated padding to create space for the header */
+  padding: 6rem 2rem 2rem 2rem; 
   background-color: #ffffff;
+  position: relative;
 }
 
 .auth-form-container {
@@ -21,7 +44,7 @@
 
 .auth-right-column {
   flex: 1;
-  display: none; /* Hidden on mobile by default */
+  display: none;
 }
 
 .auth-image {
@@ -33,6 +56,6 @@
 /* Media query for desktop screens */
 @media (min-width: 768px) {
   .auth-right-column {
-    display: block; /* Visible on screens wider than 768px */
+    display: block;
   }
 }

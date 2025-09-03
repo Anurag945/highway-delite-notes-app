@@ -2,8 +2,8 @@
 
 import React from 'react';
 import './AuthLayout.css';
-import rightColumnImage from '../../assets/right-column.jpg';
-import icon from '../../assets/icon.png'; // <-- Import the new icon
+import rightColumnImage from '../../assets/right-column.png';
+import icon from '../../assets/icon.png'; 
 
 type AuthLayoutProps = {
   children: React.ReactNode;

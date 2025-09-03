@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
 import { useAuth } from '../../context/AuthContext';
-import { getOtp, verifyOtp, googleSignIn } from '../../services/userService';
+import { getOtp, verifyOtp, googleSignIn } from '../../services/UserService';
 import './SignUpForm.css';
 
 const SignUpForm = () => {

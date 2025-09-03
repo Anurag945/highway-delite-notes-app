@@ -1,6 +1,7 @@
 // src/utils/mail.ts
 
 import otpGenerator from 'otp-generator';
+import nodemailer from 'nodemailer';
 
 export const generateOTP = () => {
   // Generate a 6-digit numeric OTP
@@ -12,13 +13,39 @@ export const generateOTP = () => {
   return otp;
 };
 
+
 export const sendOTPEmail = async (email: string, otp: string) => {
-  // In a real application, you would use nodemailer to send an email.
-  // For this assignment, we will simulate it by logging to the console.
-  console.log('--- OTP Email Simulation ---');
-  console.log(`Sending OTP to ${email}`);
-  console.log(`Your OTP is: ${otp}`);
-  console.log('--------------------------');
-  // This promise always resolves to simulate a successful email send.
-  return Promise.resolve();
+  try {
+    
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.EMAIL_USER, 
+        pass: process.env.EMAIL_PASS, 
+      },
+    });
+
+    
+    const mailOptions = {
+      from: `"Highway Delite" <${process.env.EMAIL_USER}>`,
+      to: email,
+      subject: 'Your OTP for Login',
+      html: `
+        <div style="font-family: sans-serif; text-align: center; padding: 20px;">
+          <h2>Here is your One-Time Password</h2>
+          <p>Please use the following OTP to complete your sign-in process.</p>
+          <h1 style="font-size: 48px; letter-spacing: 8px; margin: 20px 0; color: #0d6efd;">${otp}</h1>
+          <p>This OTP is valid for 10 minutes.</p>
+        </div>
+      `,
+    };
+
+    
+    await transporter.sendMail(mailOptions);
+    console.log('OTP email sent successfully to', email);
+
+  } catch (error) {
+    console.error('Error sending OTP email:', error);
+    throw new Error('Failed to send OTP email.');
+  }
 };
